@@ -1,6 +1,7 @@
 import { Outlet } from "react-router-dom";
 import NavbarHudBar from "@/components/navbars/NavbarHudBar";
 import FooterFieldWordmark from "@/components/sections/footer/FooterFieldWordmark";
+import SiteBackground from "@/components/backgrounds/SiteBackground";
 
 export default function Layout() {
   return (
@@ -33,9 +34,10 @@ export default function Layout() {
         />
       </header>
       <main className="flex-grow" data-particles="architecture" data-button="default" data-card="filled" data-pattern="none">
+        <SiteBackground />
         <Outlet />
       </main>
-      <footer data-webild-section="Footer" id="footer" data-section="footer">
+      <footer className="relative z-[1]" data-webild-section="Footer" id="footer" data-section="footer">
         <FooterFieldWordmark
           brand="Cambria Concrete & Construction"
           offices={[

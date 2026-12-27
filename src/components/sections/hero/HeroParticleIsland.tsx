@@ -57,11 +57,11 @@ const HeroParticleIsland = ({
   });
 
   return (
-    <section ref={sectionRef} data-particle="hero" aria-label={ariaLabel ?? title} className={`relative z-[1] lg:h-svh lg:min-h-[40rem] bg-[color-mix(in_oklab,var(--deep),black_72%)] text-deep-foreground ${className ?? ""}`}>
+    <section ref={sectionRef} data-particle="hero" aria-label={ariaLabel ?? title} className={`relative z-[1] lg:h-svh lg:min-h-[40rem] bg-transparent text-deep-foreground ${className ?? ""}`}>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(90% 55% at 62% 58%, color-mix(in oklab, var(--deep), var(--accent) 10%) 0%, color-mix(in oklab, var(--deep), black 15%) 32%, color-mix(in oklab, var(--deep), black 55%) 62%, color-mix(in oklab, var(--deep), black 72%) 100%)" }}
+        style={{ background: "radial-gradient(85% 58% at 62% 58%, color-mix(in oklab, var(--deep), var(--accent) 14%) 0%, color-mix(in oklab, var(--deep) 55%, transparent) 38%, color-mix(in oklab, var(--deep) 24%, transparent) 72%, transparent 100%)" }}
       />
       <ParticleBlock role="hero" delay={introDelay} fitTo="[data-particle-anchor]" className="absolute inset-0" />
       <div className="relative mx-auto flex h-full w-[var(--container)] flex-col pt-[clamp(5.5rem,13svh,7.5rem)] pb-[clamp(1.5rem,4svh,2.5rem)] lg:pt-[clamp(6rem,14svh,8.5rem)]">

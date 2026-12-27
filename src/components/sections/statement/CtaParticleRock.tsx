@@ -43,7 +43,7 @@ const CtaParticleRock = ({
   const cardIn = useInView(cardRef, { once: true, amount: 0.15 });
 
   return (
-    <section aria-label={ariaLabel ?? title} className={cn("relative z-[1] bg-background py-[var(--section-space)] text-foreground", className)}>
+    <section aria-label={ariaLabel ?? title} className={cn("relative z-[1] bg-transparent py-[var(--section-space)] text-foreground", className)}>
       <div className="mx-auto w-[var(--container)]">
         <div ref={cardRef} className="relative p-[0.5rem]">
           <CornerTicks show={cardIn} />
