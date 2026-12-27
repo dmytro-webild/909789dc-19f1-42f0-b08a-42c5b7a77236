@@ -141,7 +141,7 @@ export default function HomePage() {
           title="What Homeowners Say"
           items={[
             {
-              quote: "Apex transformed our kitchen perfectly. Professional team.",
+              quote: "Cambria transformed our kitchen perfectly. Professional team.",
               name: "Mark D.",
               role: "Homeowner",
               label: "Success Story",
