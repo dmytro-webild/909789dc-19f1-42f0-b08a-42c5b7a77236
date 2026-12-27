@@ -90,10 +90,36 @@ export default function HomePage() {
           title="Showcasing Our Construction Craftsmanship"
           items={[
             {
-              title: "Stamped Concrete Patio",
-              readout: "450 sq ft",
-              imageSrc: "https://img.b2bpic.net/free-photo/contrasting-outdoor-texture-design_23-2149756529.jpg?_wi=1",
-              imageAlt: "concrete sidewalk and grass border"
+              title: "Custom Concrete Steps",
+              readout: "Concrete Steps",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3O4IdS43aSTIdTayC00Wi8TbqyF/uploaded-1798400332997-vk1tyor6.jpg",
+              imageAlt: "Freshly poured concrete steps set in wooden formwork",
+              portrait: true,
+              staticImage: true
+            },
+            {
+              title: "Exterior Renovation & Siding Prep",
+              readout: "Exterior Prep",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3O4IdS43aSTIdTayC00Wi8TbqyF/uploaded-1798400332999-hvu8ube9.jpg",
+              imageAlt: "Worker on a ladder installing Tyvek house wrap on a two-story exterior renovation",
+              portrait: true,
+              staticImage: true
+            },
+            {
+              title: "Exterior Remodel — Before & After",
+              readout: "Before & After",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3O4IdS43aSTIdTayC00Wi8TbqyF/uploaded-1798400332999-7wkdae9f.jpg",
+              imageAlt: "Before and after exterior remodel of a wooded home featuring new siding, deck, and concrete walkway",
+              portrait: true,
+              staticImage: true
+            },
+            {
+              title: "Split-Level Remodel — Before & After",
+              readout: "Before & After",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3O4IdS43aSTIdTayC00Wi8TbqyF/uploaded-1798400333000-hubp5eb0.jpg",
+              imageAlt: "Before and after exterior remodel of a split-level home with vertical siding, red door, front steps, and concrete walkway",
+              portrait: true,
+              staticImage: true
             },
             {
               title: "Modern Bathroom Renovation",

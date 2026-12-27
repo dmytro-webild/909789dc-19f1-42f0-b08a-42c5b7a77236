@@ -14,6 +14,8 @@ type FieldItem = {
   readout?: string;
   imageSrc: string;
   imageAlt?: string;
+  portrait?: boolean;
+  staticImage?: boolean;
 };
 
 type GalleryFieldRailProps = {
@@ -68,26 +70,36 @@ const Readout = ({ text, play, delay }: { text: string; play: boolean; delay: nu
   );
 };
 
+const PORTRAIT_OFFSETS = [
+  "-translate-y-[4svh]",
+  "translate-y-[4svh]",
+  "-translate-y-[2svh]",
+  "translate-y-[3svh]",
+];
+
 const FieldTile = ({ item, index }: { item: FieldItem; index: number }) => {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const kit = useKitMotion();
   const inView = useInView(ref, { once: true, amount: 0.3 });
   const on = Boolean(reduce) || inView;
+  const shapeClass = item.portrait
+    ? cn("h-[min(50svh,30rem)] aspect-[3/4]", PORTRAIT_OFFSETS[index % PORTRAIT_OFFSETS.length])
+    : SHAPES[index % SHAPES.length];
 
   return (
-    <div ref={ref} className={cn("relative", SHAPES[index % SHAPES.length])}>
+    <div ref={ref} className={cn("relative", shapeClass)}>
       <div aria-hidden="true" className="absolute -inset-2.5">
         <CornerTicks show={on} />
       </div>
       <div className="relative h-full w-full overflow-hidden rounded-[var(--radius-image)]">
         <motion.div
-          initial={reduce ? false : { scale: 1.06 }}
+          initial={reduce ? false : { scale: item.staticImage ? 1 : 1.06 }}
           animate={on ? { scale: 1 } : undefined}
           transition={{ duration: kit.slow, ease: kit.ease, delay: 0.35 }}
           className="absolute inset-0"
         >
-          <ImageScrollParallax imageSrc={item.imageSrc} imageAlt={item.imageAlt ?? item.title ?? ""} strength={0.1} className="aspect-auto h-full rounded-none" />
+          <ImageScrollParallax imageSrc={item.imageSrc} imageAlt={item.imageAlt ?? item.title ?? ""} strength={item.staticImage ? 0 : 0.1} className="aspect-auto h-full rounded-none" />
         </motion.div>
         {item.readout && (
           <div className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] rounded-[var(--radius)] bg-accent px-1.5 py-1">
@@ -145,7 +157,7 @@ const GalleryFieldRail = ({
         trackClassName="items-center gap-[clamp(1.5rem,3vw,3rem)] px-[calc((100vw-var(--container))/2+0.75rem)] py-[6svh]"
       >
         {items.map((item, index) => (
-          <FieldTile key={index} item={item} index={index} />
+          <FieldTile key={`${item.imageSrc}-${index}`} item={item} index={index} />
         ))}
       </HorizontalScrollSection>
     </section>
