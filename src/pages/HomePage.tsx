@@ -88,6 +88,28 @@ export default function HomePage() {
         <GalleryFieldRail
           tag="Completed Work"
           title="Showcasing Our Construction Craftsmanship"
+          comparisons={[
+            {
+              title: "Exterior Remodel — Before & After",
+              readout: "Before & After",
+              beforeSrc: "https://storage.googleapis.com/webild/users/user_3O4IdS43aSTIdTayC00Wi8TbqyF/uploaded-1798400332999-7wkdae9f.jpg",
+              afterSrc: "https://storage.googleapis.com/webild/users/user_3O4IdS43aSTIdTayC00Wi8TbqyF/uploaded-1798400332999-7wkdae9f.jpg",
+              beforeAlt: "Wooded home exterior before remodel with weathered siding, older deck, and overgrown brush",
+              afterAlt: "Wooded home exterior after remodel featuring new gray siding, deck, and concrete walkway",
+              beforeCrop: { x0: 0.13, y0: 0.078, x1: 0.878, y1: 0.452, sourceAspect: 0.773 },
+              afterCrop: { x0: 0.13, y0: 0.503, x1: 0.878, y1: 0.859, sourceAspect: 0.773 }
+            },
+            {
+              title: "Split-Level Remodel — Before & After",
+              readout: "Before & After",
+              beforeSrc: "https://storage.googleapis.com/webild/users/user_3O4IdS43aSTIdTayC00Wi8TbqyF/uploaded-1798400333000-hubp5eb0.jpg",
+              afterSrc: "https://storage.googleapis.com/webild/users/user_3O4IdS43aSTIdTayC00Wi8TbqyF/uploaded-1798400333000-hubp5eb0.jpg",
+              beforeAlt: "Split-level home exterior before remodel with yellow siding, blue shutters, and overgrown landscaping",
+              afterAlt: "Split-level home exterior after remodel with gray vertical siding, red front door, new steps, and concrete walkway",
+              beforeCrop: { x0: 0.13, y0: 0.095, x1: 0.878, y1: 0.425, sourceAspect: 0.773 },
+              afterCrop: { x0: 0.13, y0: 0.478, x1: 0.878, y1: 0.85, sourceAspect: 0.773 }
+            }
+          ]}
           items={[
             {
               title: "Custom Concrete Steps",
@@ -102,22 +124,6 @@ export default function HomePage() {
               readout: "Exterior Prep",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3O4IdS43aSTIdTayC00Wi8TbqyF/uploaded-1798400332999-hvu8ube9.jpg",
               imageAlt: "Worker on a ladder installing Tyvek house wrap on a two-story exterior renovation",
-              portrait: true,
-              staticImage: true
-            },
-            {
-              title: "Exterior Remodel — Before & After",
-              readout: "Before & After",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3O4IdS43aSTIdTayC00Wi8TbqyF/uploaded-1798400332999-7wkdae9f.jpg",
-              imageAlt: "Before and after exterior remodel of a wooded home featuring new siding, deck, and concrete walkway",
-              portrait: true,
-              staticImage: true
-            },
-            {
-              title: "Split-Level Remodel — Before & After",
-              readout: "Before & After",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3O4IdS43aSTIdTayC00Wi8TbqyF/uploaded-1798400333000-hubp5eb0.jpg",
-              imageAlt: "Before and after exterior remodel of a split-level home with vertical siding, red door, front steps, and concrete walkway",
               portrait: true,
               staticImage: true
             },

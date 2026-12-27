@@ -1,11 +1,12 @@
-import { useEffect, useRef } from "react";
-import { animate, motion, useInView, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, animate, motion, useInView, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import HorizontalScrollSection from "@/components/animation/HorizontalScrollSection";
 import ImageScrollParallax from "@/components/animation/ImageScrollParallax";
 import CornerTicks from "@/components/kit/CornerTicks";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import BeforeAfterSplitSlider, { type ImageCrop } from "@/components/library/osmo/gallery/BeforeAfterSplitSlider";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -18,9 +19,23 @@ type FieldItem = {
   staticImage?: boolean;
 };
 
+export type ComparisonItem = {
+  title: string;
+  readout?: string;
+  beforeSrc: string;
+  afterSrc: string;
+  beforeAlt?: string;
+  afterAlt?: string;
+  beforeCrop?: ImageCrop;
+  afterCrop?: ImageCrop;
+  beforeLabel?: string;
+  afterLabel?: string;
+};
+
 type GalleryFieldRailProps = {
   tag?: string;
   title?: string;
+  comparisons?: ComparisonItem[];
   items?: FieldItem[];
   className?: string;
 };
@@ -42,6 +57,12 @@ const SHAPES = [
   "h-[min(34svh,20rem)] aspect-[3/2] -translate-y-[2svh]",
   "h-[min(44svh,26rem)] aspect-[4/5] translate-y-[3svh]",
 ];
+
+const Arrow = ({ flip }: { flip?: boolean }) => (
+  <svg aria-hidden="true" viewBox="0 0 16 16" className={cn("size-[1rem]", flip && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="1.5">
+    <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" />
+  </svg>
+);
 
 const Readout = ({ text, play, delay }: { text: string; play: boolean; delay: number }) => {
   const ref = useRef<HTMLParagraphElement>(null);
@@ -111,15 +132,146 @@ const FieldTile = ({ item, index }: { item: FieldItem; index: number }) => {
   );
 };
 
+const ComparisonShowcase = ({ comparisons }: { comparisons: ComparisonItem[] }) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const kit = useKitMotion();
+  const inView = useInView(cardRef, { once: true, amount: 0.15 });
+  const on = Boolean(reduce) || inView;
+  const safeIndex = Math.min(activeIndex, comparisons.length - 1);
+  const active = comparisons[safeIndex];
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + comparisons.length) % comparisons.length);
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % comparisons.length);
+  };
+
+  return (
+    <div className="mx-auto mt-[clamp(2rem,4vw,3.5rem)] w-[var(--container)]">
+      <div ref={cardRef} className="relative mx-auto w-full max-w-[68rem] p-[0.5rem]">
+        <CornerTicks show={on} />
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 24 }}
+          animate={on ? { opacity: 1, y: 0 } : undefined}
+          transition={{ duration: kit.base, ease: kit.ease }}
+          className="kit-card flex flex-col gap-[clamp(1rem,2vw,1.5rem)] p-[clamp(1rem,2.4vw,1.75rem)]"
+        >
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex min-w-0 flex-col items-start gap-3">
+              {active.readout && (
+                <p className="w-fit whitespace-nowrap rounded-[calc(var(--radius)*0.5)] bg-accent px-[0.5rem] py-[0.3rem] font-mono text-[length:var(--text-label)] uppercase leading-none text-accent-foreground">
+                  {active.readout}
+                </p>
+              )}
+              <h3 className="text-balance text-[length:var(--text-body-lg)] leading-[1.08] tracking-[-0.03em] [overflow-wrap:anywhere] lg:text-[length:var(--text-h3)]">
+                {active.title}
+              </h3>
+            </div>
+
+            {comparisons.length > 1 && (
+              <div className="flex shrink-0 items-center gap-[0.75rem]">
+                <p className="font-mono text-[length:var(--text-label)] uppercase tabular-nums leading-none text-muted-foreground">
+                  {String(safeIndex + 1).padStart(2, "0")} / {String(comparisons.length).padStart(2, "0")}
+                </p>
+                <div className="flex items-center gap-[0.5rem]">
+                  <button
+                    type="button"
+                    aria-label="Previous remodel"
+                    onClick={handlePrev}
+                    className="grid size-[2.5rem] place-items-center rounded-full border border-foreground text-foreground transition-[opacity,background-color,color] duration-300 hover:bg-foreground hover:text-background"
+                  >
+                    <Arrow flip />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next remodel"
+                    onClick={handleNext}
+                    className="grid size-[2.5rem] place-items-center rounded-full border border-foreground text-foreground transition-[opacity,background-color,color] duration-300 hover:bg-foreground hover:text-background"
+                  >
+                    <Arrow />
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`${active.title}-${safeIndex}`}
+              initial={reduce ? false : { opacity: 0.35 }}
+              animate={{ opacity: 1 }}
+              exit={reduce ? undefined : { opacity: 0.35 }}
+              transition={{ duration: 0.25, ease: kit.ease }}
+              className="w-full"
+            >
+              <BeforeAfterSplitSlider
+                beforeSrc={active.beforeSrc}
+                afterSrc={active.afterSrc}
+                beforeAlt={active.beforeAlt ?? `${active.title} before`}
+                afterAlt={active.afterAlt ?? `${active.title} after`}
+                beforeCrop={active.beforeCrop}
+                afterCrop={active.afterCrop}
+                beforeLabel={active.beforeLabel ?? "Before"}
+                afterLabel={active.afterLabel ?? "After"}
+                initial={50}
+                ariaLabel={`Compare before and after: ${active.title}`}
+                className="aspect-[3/2] sm:aspect-[16/10] rounded-[var(--radius)]"
+              />
+            </motion.div>
+          </AnimatePresence>
+
+          {comparisons.length > 1 && (
+            <div className="grid w-full grid-cols-1 gap-[0.75rem] sm:grid-cols-2">
+              {comparisons.map((item, idx) => {
+                const selected = idx === safeIndex;
+                return (
+                  <button
+                    key={`${item.title}-${idx}`}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setActiveIndex(idx)}
+                    className={cn(
+                      "flex min-w-0 items-center gap-[0.875rem] rounded-[var(--radius)] border px-[1rem] py-[0.75rem] text-left transition-colors duration-[var(--dur-fast)]",
+                      selected
+                        ? "border-accent bg-accent/15 text-foreground"
+                        : "border-border bg-background/40 text-muted-foreground hover:border-foreground/50 hover:text-foreground",
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "grid size-[2rem] shrink-0 place-items-center rounded-full font-mono text-[length:var(--text-label)] tabular-nums leading-none transition-colors duration-[var(--dur-fast)]",
+                        selected ? "bg-accent text-accent-foreground" : "bg-secondary text-secondary-foreground",
+                      )}
+                    >
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className="truncate text-[length:var(--text-small)] font-medium leading-[1.2]">{item.title}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </motion.div>
+      </div>
+    </div>
+  );
+};
+
 const GalleryFieldRail = ({
   tag = "In the field",
   title = "The Ground Truth Behind Every Number",
+  comparisons,
   items = defaultItems,
   className,
 }: GalleryFieldRailProps) => {
   const reduce = useReducedMotion();
   const kit = useKitMotion();
   const words = title.split(/\s+/).filter(Boolean);
+  const hasComparisons = Boolean(comparisons && comparisons.length > 0);
 
   const header = (
     <motion.div initial={reduce ? "show" : "hide"} whileInView="show" viewport={{ once: true }} className="flex flex-col items-start gap-5">
@@ -148,12 +300,28 @@ const GalleryFieldRail = ({
   );
 
   return (
-    <section aria-label={title || "In the field"} data-scene className={cn("relative z-[1] overflow-x-clip bg-transparent pb-[var(--section-space)] text-foreground", className)}>
+    <section
+      aria-label={title || "In the field"}
+      data-scene
+      className={cn(
+        "relative z-[1] overflow-x-clip bg-transparent text-foreground",
+        hasComparisons ? "pt-[var(--section-space)] pb-[var(--section-space)]" : "pb-[var(--section-space)]",
+        className,
+      )}
+    >
+      {hasComparisons && comparisons && (
+        <>
+          <div className="mx-auto w-[var(--container)]">{header}</div>
+          <ComparisonShowcase comparisons={comparisons} />
+        </>
+      )}
+
       <HorizontalScrollSection
         compact
         progress={false}
-        header={header}
+        header={hasComparisons ? undefined : header}
         headerClassName="w-[var(--container)] max-w-none px-0"
+        bodyClassName={hasComparisons ? "mt-0" : undefined}
         trackClassName="items-center gap-[clamp(1.5rem,3vw,3rem)] px-[calc((100vw-var(--container))/2+0.75rem)] py-[6svh]"
       >
         {items.map((item, index) => (
