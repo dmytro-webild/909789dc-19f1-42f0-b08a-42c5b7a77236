@@ -168,7 +168,6 @@ export default function HomePage() {
           items={[
             {
               quote: "Cambria transformed our kitchen perfectly. Professional team.",
-              name: "Mark D.",
               role: "Homeowner",
               label: "Success Story",
               imageSrc: "https://img.b2bpic.net/free-photo/interior-shot-luxurious-house-dining-room_181624-10412.jpg",
@@ -176,7 +175,6 @@ export default function HomePage() {
             },
             {
               quote: "The new addition looks like it was always part of the house.",
-              name: "Sarah P.",
               role: "Homeowner",
               label: "Success Story",
               imageSrc: "https://img.b2bpic.net/free-photo/modern-interior-design-interior_23-2151929548.jpg",
@@ -184,7 +182,6 @@ export default function HomePage() {
             },
             {
               quote: "Incredible stamped patio work. Highly recommended.",
-              name: "James L.",
               role: "Homeowner",
               label: "Success Story",
               imageSrc: "https://img.b2bpic.net/free-photo/tranquil-space-with-plants_1137-266.jpg",
@@ -192,7 +189,6 @@ export default function HomePage() {
             },
             {
               quote: "Great driveway installation. Extremely smooth process.",
-              name: "Robert B.",
               role: "Homeowner",
               label: "Success Story",
               imageSrc: "https://img.b2bpic.net/free-photo/historic-rustic-architecture-dirt-road-ballarat-victoria-australia_1308-191340.jpg",

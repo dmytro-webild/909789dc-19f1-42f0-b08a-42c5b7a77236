@@ -11,7 +11,7 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type CaseItem = {
   quote: string;
-  name: string;
+  name?: string;
   role?: string;
   label?: string;
   imageSrc: string;
@@ -156,12 +156,12 @@ const TestimonialCaseSlider = ({ tag = "Case studies", title = "How land manager
                       variants={{ hide: { clipPath: "inset(100% 0% 0% 0%)" }, show: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: kit.slow, ease: kit.ease, delay: 0.1 + Math.min(i, 2) * 0.08 } } }}
                       className="relative aspect-[1.05] w-full shrink-0 overflow-hidden rounded-[var(--radius)] lg:aspect-auto lg:min-h-[clamp(26rem,36vw,32rem)] lg:w-[44%]"
                     >
-                      <Media src={under.imageSrc} alt={wiping ? "" : item.imageAlt ?? item.name} draggable={false} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+                      <Media src={under.imageSrc} alt={wiping ? "" : item.imageAlt ?? item.name ?? item.label ?? "Success story"} draggable={false} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
                       {wiping && (
                         <MotionMedia
                           key={state.wipe}
                           src={item.imageSrc}
-                          alt={item.imageAlt ?? item.name}
+                          alt={item.imageAlt ?? item.name ?? item.label ?? "Success story"}
                           draggable={false}
                           loading="lazy"
                           decoding="async"
@@ -180,14 +180,21 @@ const TestimonialCaseSlider = ({ tag = "Case studies", title = "How land manager
                         <h3 className="max-w-[18em] text-balance text-[length:var(--text-h3)] leading-[1.05] tracking-[-0.03em] [overflow-wrap:anywhere]">{item.quote}</h3>
                       </div>
                       <div className="mt-auto flex items-end justify-between gap-[1rem]">
-                        <div className="flex min-w-0 flex-col gap-[0.375rem]">
-                          <p className="text-[length:var(--text-small)] font-semibold leading-[1.1] tracking-[-0.02em] lg:text-[length:calc(var(--text-small)*1.28)]">{item.name}</p>
-                          {item.role && <p className="text-[length:var(--text-small)] leading-[1.3] text-muted-foreground">{item.role}</p>}
-                        </div>
+                        {(item.name || item.role) && (
+                          <div className="flex min-w-0 flex-col gap-[0.375rem]">
+                            {item.name && (
+                              <p className="text-[length:var(--text-small)] font-semibold leading-[1.1] tracking-[-0.02em] lg:text-[length:calc(var(--text-small)*1.28)]">{item.name}</p>
+                            )}
+                            {item.role && <p className="text-[length:var(--text-small)] leading-[1.3] text-muted-foreground">{item.role}</p>}
+                          </div>
+                        )}
                         <a
                           href={item.href ?? "#"}
-                          aria-label={`Read the ${item.name} case study`}
-                          className="grid size-[2.5rem] shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-colors duration-300 hover:bg-accent hover:text-accent-foreground"
+                          aria-label={item.name ? `Read the ${item.name} case study` : `Read ${item.label ?? "success story"}`}
+                          className={cn(
+                            "grid size-[2.5rem] shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-colors duration-300 hover:bg-accent hover:text-accent-foreground",
+                            !(item.name || item.role) && "ml-auto",
+                          )}
                         >
                           <Arrow />
                         </a>
