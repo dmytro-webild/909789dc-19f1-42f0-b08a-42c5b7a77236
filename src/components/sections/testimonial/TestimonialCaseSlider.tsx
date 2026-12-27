@@ -6,6 +6,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useImageReady, useKitMotion, usePreloadImages } from "@/components/kit/kitMotion";
 import Media, { MotionMedia } from "@/components/kit/Media";
+import type { ImageCrop } from "@/components/library/osmo/gallery/BeforeAfterSplitSlider";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -16,7 +17,45 @@ type CaseItem = {
   label?: string;
   imageSrc: string;
   imageAlt?: string;
+  imageCrop?: ImageCrop;
   href?: string;
+};
+
+const CaseMedia = ({ src, alt, crop }: { src: string; alt: string; crop?: ImageCrop }) => {
+  if (!crop) {
+    return <Media src={src} alt={alt} draggable={false} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />;
+  }
+
+  const cw = crop.x1 - crop.x0;
+  const ch = crop.y1 - crop.y0;
+  const cropAspect = (cw / ch) * crop.sourceAspect;
+
+  return (
+    <div className="absolute inset-0 overflow-hidden [container-type:size]">
+      <div
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-hidden"
+        style={{
+          width: `max(100cqw, calc(100cqh * ${cropAspect.toFixed(6)}))`,
+          aspectRatio: String(cropAspect),
+        }}
+      >
+        <Media
+          src={src}
+          alt={alt}
+          draggable={false}
+          loading="lazy"
+          decoding="async"
+          className="absolute block max-h-none max-w-none select-none"
+          style={{
+            width: `${(1 / cw) * 100}%`,
+            height: `${(1 / ch) * 100}%`,
+            left: `${(-crop.x0 / cw) * 100}%`,
+            top: `${(-crop.y0 / ch) * 100}%`,
+          }}
+        />
+      </div>
+    </div>
+  );
 };
 
 type TestimonialCaseSliderProps = {
@@ -156,21 +195,32 @@ const TestimonialCaseSlider = ({ tag = "Case studies", title = "How land manager
                       variants={{ hide: { clipPath: "inset(100% 0% 0% 0%)" }, show: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: kit.slow, ease: kit.ease, delay: 0.1 + Math.min(i, 2) * 0.08 } } }}
                       className="relative aspect-[1.05] w-full shrink-0 overflow-hidden rounded-[var(--radius)] lg:aspect-auto lg:min-h-[clamp(26rem,36vw,32rem)] lg:w-[44%]"
                     >
-                      <Media src={under.imageSrc} alt={wiping ? "" : item.imageAlt ?? item.name ?? item.label ?? "Success story"} draggable={false} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
-                      {wiping && (
-                        <MotionMedia
-                          key={state.wipe}
-                          src={item.imageSrc}
-                          alt={item.imageAlt ?? item.name ?? item.label ?? "Success story"}
-                          draggable={false}
-                          loading="lazy"
-                          decoding="async"
-                          initial={{ clipPath: "inset(100% 0% 0% 0%)", scale: 1.08 }}
-                          animate={{ clipPath: "inset(0% 0% 0% 0%)", scale: 1 }}
-                          transition={{ duration: kit.slow, ease: kit.ease, delay: 0.15 }}
-                          className="absolute inset-0 size-full object-cover"
-                        />
-                      )}
+                      <CaseMedia src={under.imageSrc} alt={wiping ? "" : item.imageAlt ?? item.name ?? item.label ?? "Success story"} crop={under.imageCrop} />
+                      {wiping &&
+                        (item.imageCrop ? (
+                          <motion.div
+                            key={state.wipe}
+                            initial={{ clipPath: "inset(100% 0% 0% 0%)", scale: 1.08 }}
+                            animate={{ clipPath: "inset(0% 0% 0% 0%)", scale: 1 }}
+                            transition={{ duration: kit.slow, ease: kit.ease, delay: 0.15 }}
+                            className="absolute inset-0 overflow-hidden"
+                          >
+                            <CaseMedia src={item.imageSrc} alt={item.imageAlt ?? item.name ?? item.label ?? "Success story"} crop={item.imageCrop} />
+                          </motion.div>
+                        ) : (
+                          <MotionMedia
+                            key={state.wipe}
+                            src={item.imageSrc}
+                            alt={item.imageAlt ?? item.name ?? item.label ?? "Success story"}
+                            draggable={false}
+                            loading="lazy"
+                            decoding="async"
+                            initial={{ clipPath: "inset(100% 0% 0% 0%)", scale: 1.08 }}
+                            animate={{ clipPath: "inset(0% 0% 0% 0%)", scale: 1 }}
+                            transition={{ duration: kit.slow, ease: kit.ease, delay: 0.15 }}
+                            className="absolute inset-0 size-full object-cover"
+                          />
+                        ))}
                     </motion.div>
                     <div className="flex min-w-0 flex-1 flex-col gap-[1.5rem] lg:py-[1.25rem]">
                       <div className="flex flex-col gap-[1.25rem]">

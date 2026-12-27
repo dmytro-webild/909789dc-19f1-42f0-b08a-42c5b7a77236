@@ -176,8 +176,9 @@ export default function HomePage() {
               quote: "Cambria transformed our kitchen perfectly. Professional team.",
               role: "Homeowner",
               label: "Success Story",
-              imageSrc: "https://img.b2bpic.net/free-photo/interior-shot-luxurious-house-dining-room_181624-10412.jpg",
-              imageAlt: "Interior shot of a luxurious house dining room"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3O4IdS43aSTIdTayC00Wi8TbqyF/uploaded-1798404336253-m1hdd6ar.jpg",
+              imageAlt: "Remodeled kitchen with exposed wood beam, white shaker cabinets, wood range hood, large quartz island, and light hardwood floors",
+              imageCrop: { x0: 0.112, y0: 0.124, x1: 0.888, y1: 0.879, sourceAspect: 2000 / 1546 }
             },
             {
               quote: "The new addition looks like it was always part of the house.",
