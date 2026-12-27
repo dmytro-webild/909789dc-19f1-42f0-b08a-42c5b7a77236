@@ -18,7 +18,7 @@ export default function HomePage() {
 
       <div id="hero" data-webild-section="HeroParticleIsland" data-webild-section-id="HeroParticleIsland-1" data-section="hero" data-scene>
         <HeroParticleIsland
-          title="Building Dreams, One Project at a Time"
+          title="Building Dreams, One Project at a Time."
           description="Expert bathroom remodels, seamless home additions, and precision concrete work for your residence."
           primaryButton={{
             text: "Start Your Project",
