@@ -92,7 +92,7 @@ export default function HomePage() {
             {
               title: "Stamped Concrete Patio",
               readout: "450 sq ft",
-              imageSrc: "https://img.b2bpic.net/free-photo/contrasting-outdoor-texture-design_23-2149756529.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/contrasting-outdoor-texture-design_23-2149756529.jpg?_wi=1",
               imageAlt: "concrete sidewalk and grass border"
             },
             {

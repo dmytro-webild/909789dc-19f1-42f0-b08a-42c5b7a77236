@@ -118,7 +118,7 @@ export default function Layout() {
           ]}
           copyright="© 2026 Cambria Concrete & Construction services. All rights reserved."
           backToTop="Back to top"
-          imageSrc="https://img.b2bpic.net/free-photo/contrasting-outdoor-texture-design_23-2149756529.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/contrasting-outdoor-texture-design_23-2149756529.jpg?_wi=2"
           imageAlt="Concrete driveway and lawn edging built by residential specialists"
           ariaLabel="Site footer"
         />
