@@ -26,7 +26,7 @@ export default function HomePage() {
           }}
           readoutValue={10}
           readoutUnit="Years"
-          readoutCaption="1,200+ projects done, 98% satisfied client rate"
+          readoutCaption=""
           scrollHint="Scroll to explore"
           introDelay={1.4}
         />
