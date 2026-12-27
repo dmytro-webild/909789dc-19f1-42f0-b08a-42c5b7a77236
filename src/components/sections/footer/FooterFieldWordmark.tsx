@@ -79,7 +79,7 @@ const FooterFieldWordmark = ({
       className={cn("relative z-0 w-full", className)}
     >
       <div className={fits ? "fixed bottom-0 left-0 w-full" : "w-full"}>
-        <footer ref={footerRef} className="relative w-full overflow-hidden bg-deep pb-[clamp(1.25rem,2vw,1.75rem)] pt-[var(--section-space)] text-accent">
+        <footer ref={footerRef} className="relative w-full overflow-hidden bg-deep pb-[clamp(1.25rem,2vw,1.75rem)] pt-[var(--section-space)] text-deep-foreground">
           {imageSrc && (
             <div aria-hidden="true" className="pointer-events-none absolute inset-0">
               <MotionMedia
@@ -90,8 +90,8 @@ const FooterFieldWordmark = ({
                 style={{ y: reduce ? 0 : drift }}
                 className="absolute inset-x-0 top-0 h-[112%] w-full object-cover will-change-transform"
               />
-              <div className="absolute inset-0 bg-black/55" />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/60" />
+              <div className="absolute inset-0 bg-black/65" />
+              <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/65" />
             </div>
           )}
           <div className="relative mx-auto flex w-[var(--container)] flex-col">
@@ -130,11 +130,11 @@ const FooterFieldWordmark = ({
               <div className="grid min-w-0 grid-cols-2 gap-x-5 gap-y-8 xl:grid-cols-4">
                 {columns.map((column, index) => (
                   <div key={index} className="flex min-w-0 flex-col gap-3">
-                    {column.title && <p className="font-mono text-[length:var(--text-label)] font-medium uppercase leading-[1.2] text-accent/50">{column.title}</p>}
+                    {column.title && <p className="font-mono text-[length:var(--text-label)] font-medium uppercase leading-[1.2] text-muted-foreground">{column.title}</p>}
                     <ul className="flex flex-col gap-3">
                       {column.links.map((link, i) => (
                         <li key={i}>
-                          <a href={link.href ?? "#"} className="font-mono text-[length:var(--text-label)] uppercase leading-[1.2] [overflow-wrap:anywhere] transition-opacity duration-[var(--dur-fast)] hover:opacity-70">
+                          <a href={link.href ?? "#"} className="font-mono text-[length:var(--text-label)] uppercase leading-[1.2] [overflow-wrap:anywhere] transition-colors duration-[var(--dur-fast)] hover:text-accent">
                             {link.text}
                           </a>
                         </li>
@@ -146,7 +146,7 @@ const FooterFieldWordmark = ({
             </motion.div>
             <div className="mt-[clamp(3rem,6vw,4.5rem)] flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
               {copyright && (
-                <div className="flex gap-[0.25em] text-[length:var(--text-small)] leading-[1.3] text-white/80">
+                <div className="flex gap-[0.25em] text-[length:var(--text-small)] leading-[1.3] text-deep-foreground/80">
                   <p aria-hidden="true">©</p>
                   <p>{copyright}</p>
                 </div>
@@ -158,7 +158,7 @@ const FooterFieldWordmark = ({
                     event.preventDefault();
                     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
                   }}
-                  className="whitespace-nowrap text-[length:var(--text-small)] leading-[1.3] text-white/80 transition-opacity duration-[var(--dur-fast)] hover:opacity-70"
+                  className="whitespace-nowrap text-[length:var(--text-small)] leading-[1.3] text-deep-foreground/80 transition-colors duration-[var(--dur-fast)] hover:text-accent"
                 >
                   {backToTop} ↑
                 </a>
