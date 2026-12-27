@@ -246,7 +246,7 @@ export default function HomePage() {
           readout="Lewes, DE 19958"
           contact={{
             phone: "703-898-9989",
-            email: "cambriaconcreteandconstruction@outlook.com",
+            email: "Cambriaconcreteandconstruction@outlook.com",
             address: "16826 Forest Drive, Lewes, DE 19958"
           }}
           sendingText="Sending..."
