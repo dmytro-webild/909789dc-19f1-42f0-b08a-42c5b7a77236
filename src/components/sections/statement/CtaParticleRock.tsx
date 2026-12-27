@@ -3,10 +3,12 @@ import { motion, useInView, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import CornerTicks from "@/components/kit/CornerTicks";
-import ParticleBlock from "@/components/kit/ParticleBlock";
+import Media from "@/components/kit/Media";
 import { useKitMotion } from "@/components/kit/kitMotion";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
+
+const CTA_IMAGE_SRC = "https://img.b2bpic.net/free-photo/garden-with-wooden-bench-plants_250224-84.jpg";
 
 type Button = { text: string; href: string };
 
@@ -51,11 +53,17 @@ const CtaParticleRock = ({
             initial={reduce ? false : { clipPath: "inset(12% 6% 12% 6% round var(--radius-card))" }}
             animate={cardIn || reduce ? { clipPath: "inset(0% 0% 0% 0% round var(--radius-card))" } : undefined}
             transition={{ duration: kit.slow, ease: kit.ease }}
-            className="relative flex min-h-[36rem] flex-col justify-end overflow-hidden rounded-[var(--radius-card)] bg-[color-mix(in_oklab,var(--deep),black_60%)] text-deep-foreground [--foreground:var(--deep-foreground)] [--primary-foreground:var(--deep)] [--primary:var(--deep-foreground)] lg:min-h-[34rem]"
+            className="relative flex min-h-[36rem] flex-col justify-end overflow-hidden rounded-[var(--radius-card)] border border-foreground/15 bg-card text-deep-foreground [--foreground:var(--deep-foreground)] [--primary-foreground:var(--deep)] [--primary:var(--deep-foreground)] lg:min-h-[34rem]"
           >
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_70%_40%,color-mix(in_oklab,var(--deep),var(--accent)_8%)_0%,transparent_100%)]" />
-            <ParticleBlock role="ambient" className="absolute inset-0" />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--deep),black_60%)_0%,color-mix(in_oklab,color-mix(in_oklab,var(--deep),black_60%)_80%,transparent)_35%,transparent_75%)] lg:bg-[linear-gradient(to_right,color-mix(in_oklab,var(--deep),black_60%)_0%,color-mix(in_oklab,color-mix(in_oklab,var(--deep),black_60%)_80%,transparent)_30%,transparent_72%)]" />
+            <Media
+              src={CTA_IMAGE_SRC}
+              alt="Modern residential exterior with finished concrete patio at dusk"
+              loading="lazy"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 size-full object-cover object-center"
+            />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_76%_35%,color-mix(in_oklab,var(--accent)_14%,transparent)_0%,transparent_100%)]" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--deep)_92%,transparent)_0%,color-mix(in_oklab,var(--deep)_68%,transparent)_42%,color-mix(in_oklab,var(--deep)_24%,transparent)_100%)] lg:bg-[linear-gradient(to_right,color-mix(in_oklab,var(--deep)_92%,transparent)_0%,color-mix(in_oklab,var(--deep)_74%,transparent)_42%,color-mix(in_oklab,var(--deep)_26%,transparent)_78%,color-mix(in_oklab,var(--deep)_18%,transparent)_100%)]" />
             <div className="relative flex flex-col items-start justify-end px-[clamp(1.25rem,4vw,3.5rem)] py-[clamp(1.75rem,4vw,3.5rem)] lg:max-w-[44rem]">
               {label && (
                 <motion.p

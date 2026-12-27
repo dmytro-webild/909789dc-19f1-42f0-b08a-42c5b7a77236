@@ -1,8 +1,10 @@
 import { useEffect, useRef } from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useScroll, useTransform } from "motion/react";
 import CornerTicks from "@/components/kit/CornerTicks";
-import ParticleBlock from "@/components/kit/ParticleBlock";
+import { MotionMedia } from "@/components/kit/Media";
 import { useKitMotion } from "@/components/kit/kitMotion";
+
+const HERO_IMAGE_SRC = "https://img.b2bpic.net/free-photo/building_1127-3192.jpg";
 
 type Button = { text: string; href: string };
 
@@ -38,6 +40,7 @@ const HeroParticleIsland = ({
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
   const lift = useTransform(scrollYProgress, (p) => `${-115 * Math.min(1, Math.max(0, p / 0.45))}%`);
   const fade = useTransform(scrollYProgress, (p) => 1 - Math.min(1, Math.max(0, p / 0.35)));
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
   const value = useMotionValue(reduce ? readoutValue : 0);
   const shown = useTransform(value, (v) => v.toFixed(1));
 
@@ -57,13 +60,27 @@ const HeroParticleIsland = ({
   });
 
   return (
-    <section ref={sectionRef} data-particle="hero" aria-label={ariaLabel ?? title} className={`relative z-[1] lg:h-svh lg:min-h-[40rem] bg-transparent text-deep-foreground ${className ?? ""}`}>
+    <section ref={sectionRef} data-particle="hero" aria-label={ariaLabel ?? title} className={`relative z-[1] overflow-hidden lg:h-svh lg:min-h-[40rem] bg-background text-deep-foreground ${className ?? ""}`}>
+      <MotionMedia
+        src={HERO_IMAGE_SRC}
+        alt="Modern residential architecture with concrete exterior patio at twilight"
+        loading="eager"
+        decoding="async"
+        style={{ y: reduce ? 0 : bgY }}
+        className="pointer-events-none absolute inset-x-0 -top-[4%] h-[112%] w-full object-cover object-center will-change-transform"
+      />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(85% 58% at 62% 58%, color-mix(in oklab, var(--deep), var(--accent) 14%) 0%, color-mix(in oklab, var(--deep) 55%, transparent) 38%, color-mix(in oklab, var(--deep) 24%, transparent) 72%, transparent 100%)" }}
+        style={{
+          background:
+            "linear-gradient(105deg, color-mix(in oklab, var(--deep) 78%, transparent) 0%, color-mix(in oklab, var(--deep) 48%, transparent) 44%, color-mix(in oklab, var(--deep) 16%, transparent) 78%), linear-gradient(180deg, color-mix(in oklab, var(--deep) 52%, transparent) 0%, transparent 30%, transparent 66%, color-mix(in oklab, var(--background) 82%, transparent) 100%)",
+        }}
       />
-      <ParticleBlock role="hero" delay={introDelay} fitTo="[data-particle-anchor]" className="absolute inset-0" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(58%_60%_at_74%_42%,color-mix(in_oklab,var(--accent)_14%,transparent)_0%,transparent_100%)]"
+      />
       <div className="relative mx-auto flex h-full w-[var(--container)] flex-col pt-[clamp(5.5rem,13svh,7.5rem)] pb-[clamp(1.5rem,4svh,2.5rem)] lg:pt-[clamp(6rem,14svh,8.5rem)]">
         <div data-particle-text className="relative z-[1] flex flex-col items-start">
           <h1 aria-label={title} className="max-w-[10.5em] text-[length:var(--text-display)] leading-[0.98] text-balance">
