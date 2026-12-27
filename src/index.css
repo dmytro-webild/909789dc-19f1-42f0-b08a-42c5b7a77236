@@ -293,6 +293,9 @@
     background: var(--card);
     color: var(--card-foreground);
     border-radius: var(--radius-card);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--foreground) 10%, transparent),
+      0 20px 44px -26px color-mix(in srgb, black 68%, transparent);
   }
 
   [data-card="outline"] .kit-card {

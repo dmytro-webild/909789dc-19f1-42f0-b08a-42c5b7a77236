@@ -5,7 +5,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import CornerTicks from "@/components/kit/CornerTicks";
-import ParticleBlock from "@/components/kit/ParticleBlock";
+import Media from "@/components/kit/Media";
 import { useSiteForm } from "@/components/kit/submitForm";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -120,10 +120,17 @@ const ContactTickForm = ({
             initial={reduce ? false : { clipPath: "inset(0 0 100% 0 round var(--radius-card))" }}
             animate={rowIn || reduce ? { clipPath: "inset(0 0 0% 0 round var(--radius-card))" } : undefined}
             transition={{ duration: kit.slow, ease: kit.ease, delay: 0.15 }}
-            className="relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-card)] bg-[color-mix(in_oklab,var(--deep),black_60%)] text-deep-foreground"
+            className="relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-card)] border border-border bg-card text-deep-foreground"
           >
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_55%,color-mix(in_oklab,var(--deep),var(--accent)_8%)_0%,transparent_100%)]" />
-            <ParticleBlock role="visit" turn={0.3} fill={0.9} className="absolute inset-0" />
+            <Media
+              src="photo://architectural concrete texture gray surface"
+              alt="Architectural gray concrete surface texture"
+              loading="lazy"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 size-full object-cover object-center contrast-105"
+            />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_65%_at_72%_32%,color-mix(in_oklab,var(--accent)_14%,transparent)_0%,transparent_100%)]" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--deep)_68%,transparent)_0%,color-mix(in_oklab,var(--deep)_26%,transparent)_45%,color-mix(in_oklab,var(--deep)_14%,transparent)_100%)]" />
             <div aria-hidden="true" className="pointer-events-none absolute inset-[clamp(1rem,2.4vw,1.75rem)]">
               <div className="absolute left-0 top-0 size-[1rem] border-l border-t border-accent" />
               <div className="absolute right-0 top-0 size-[1rem] border-r border-t border-accent" />
