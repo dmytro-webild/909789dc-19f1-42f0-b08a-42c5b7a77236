@@ -75,10 +75,10 @@ const NavbarHudBar = ({
         style={{ y }}
         className="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-transparent text-deep-foreground transition-[background-color,border-color] duration-500 data-[solid]:border-[color-mix(in_srgb,var(--deep-foreground)_14%,transparent)] data-[solid]:bg-[color-mix(in_srgb,var(--deep)_95%,transparent)] data-[solid]:backdrop-blur-[12px] [--foreground:var(--deep-foreground)] [--primary:var(--deep-foreground)] [--primary-foreground:var(--deep)]"
       >
-        <div className="mx-auto flex h-[4rem] w-[var(--container)] items-center justify-between gap-[var(--gap)] lg:h-[4.5rem]">
-          <a href="#" className="flex min-w-0 items-center gap-[0.625rem]">
+        <div className="mx-auto flex h-[5rem] w-[var(--container)] items-center justify-between gap-[var(--gap)] lg:h-[6.5rem]">
+          <a href="#" className="flex min-w-0 items-center gap-[0.75rem] lg:gap-[1rem]">
             {logoSrc ? (
-              <div className="size-[2.5rem] shrink-0 overflow-hidden rounded-[calc(var(--radius)*0.75)] ring-1 ring-deep-foreground/20 lg:size-[2.75rem]">
+              <div className="size-[3.5rem] shrink-0 overflow-hidden rounded-[calc(var(--radius)*0.75)] ring-1 ring-deep-foreground/20 lg:size-[5rem]">
                 <img src={logoSrc} alt={`${brand} logo`} loading="eager" decoding="async" className="size-full object-cover" />
               </div>
             ) : (
@@ -136,10 +136,10 @@ const NavbarHudBar = ({
             transition={{ duration: 0.7, ease }}
             className="fixed inset-0 z-[70] flex flex-col bg-deep px-[var(--gutter)] pb-[var(--gutter)] text-deep-foreground [--foreground:var(--deep-foreground)] [--primary:var(--deep-foreground)] [--primary-foreground:var(--deep)] min-[94.5rem]:hidden"
           >
-            <div className="flex h-[4rem] shrink-0 items-center justify-between gap-3">
-              <div className="flex min-w-0 items-center gap-[0.625rem]">
+            <div className="flex h-[5rem] shrink-0 items-center justify-between gap-3 lg:h-[6.5rem]">
+              <div className="flex min-w-0 items-center gap-[0.75rem] lg:gap-[1rem]">
                 {logoSrc && (
-                  <div className="size-[2.5rem] shrink-0 overflow-hidden rounded-[calc(var(--radius)*0.75)] ring-1 ring-deep-foreground/20">
+                  <div className="size-[3.5rem] shrink-0 overflow-hidden rounded-[calc(var(--radius)*0.75)] ring-1 ring-deep-foreground/20 lg:size-[5rem]">
                     <img src={logoSrc} alt={`${brand} logo`} loading="eager" decoding="async" className="size-full object-cover" />
                   </div>
                 )}

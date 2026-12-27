@@ -123,7 +123,7 @@ const FooterFieldWordmark = ({
             >
               <div className="flex min-w-0 flex-col gap-5">
                 {logoSrc && (
-                  <div className="size-[clamp(5.5rem,9vw,7.5rem)] shrink-0 overflow-hidden rounded-[var(--radius)] ring-1 ring-deep-foreground/20 shadow-[0_12px_32px_-12px_color-mix(in_srgb,black_70%,transparent)]">
+                  <div className="size-[clamp(7rem,11.5vw,9.5rem)] shrink-0 overflow-hidden rounded-[var(--radius)] ring-1 ring-deep-foreground/20 shadow-[0_12px_32px_-12px_color-mix(in_srgb,black_70%,transparent)]">
                     <img src={logoSrc} alt={`${brand} logo`} loading="lazy" decoding="async" className="size-full object-cover" />
                   </div>
                 )}
