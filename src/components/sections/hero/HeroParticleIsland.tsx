@@ -4,7 +4,7 @@ import CornerTicks from "@/components/kit/CornerTicks";
 import { MotionMedia } from "@/components/kit/Media";
 import { useKitMotion } from "@/components/kit/kitMotion";
 
-const HERO_IMAGE_SRC = "photo://new residential wooden deck and concrete patio surrounded by a backyard garden";
+const HERO_IMAGE_SRC = "https://img.b2bpic.net/free-photo/photorealistic-wooden-house-with-timber-structure_23-2151302604.jpg";
 
 type Button = { text: string; href: string };
 
