@@ -4,7 +4,7 @@ import CornerTicks from "@/components/kit/CornerTicks";
 import { MotionMedia } from "@/components/kit/Media";
 import { useKitMotion } from "@/components/kit/kitMotion";
 
-const HERO_IMAGE_SRC = "https://img.b2bpic.net/free-photo/sea-grass-with-blurred-pier-people-evening-lighting-baltic-sea-coast_169016-72274.jpg";
+const HERO_IMAGE_SRC = "https://img.b2bpic.net/free-photo/3d-rendering-wooden-house_23-2151264491.jpg";
 
 type Button = { text: string; href: string };
 
@@ -63,7 +63,7 @@ const HeroParticleIsland = ({
     <section ref={sectionRef} data-particle="hero" aria-label={ariaLabel ?? title} className={`relative z-[1] overflow-hidden lg:h-svh lg:min-h-[40rem] bg-background text-deep-foreground ${className ?? ""}`}>
       <MotionMedia
         src={HERO_IMAGE_SRC}
-        alt="Coastal industrial outdoor wood deck with dark steel railings overlooking a warm sunset"
+        alt="Modern residential backyard wooden deck with outdoor furniture at sunset"
         loading="eager"
         decoding="async"
         style={{ y: reduce ? 0 : bgY }}
