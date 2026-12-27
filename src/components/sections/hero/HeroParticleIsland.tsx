@@ -4,7 +4,7 @@ import CornerTicks from "@/components/kit/CornerTicks";
 import { MotionMedia } from "@/components/kit/Media";
 import { useKitMotion } from "@/components/kit/kitMotion";
 
-const HERO_IMAGE_SRC = "photo://modern house backyard wooden deck patio with outdoor furniture at sunset";
+const HERO_IMAGE_SRC = "https://img.b2bpic.net/free-photo/3d-rendering-wooden-house_23-2151264491.jpg";
 
 type Button = { text: string; href: string };
 
