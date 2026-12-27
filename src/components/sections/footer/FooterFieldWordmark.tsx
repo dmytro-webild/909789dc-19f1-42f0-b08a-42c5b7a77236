@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { Mail, Phone } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
@@ -16,6 +17,8 @@ type FooterFieldWordmarkProps = {
   brand?: string;
   logoSrc?: string;
   offices?: string[];
+  phone?: string;
+  email?: string;
   columns?: FooterColumn[];
   copyright?: string;
   backToTop?: string;
@@ -29,6 +32,8 @@ const FooterFieldWordmark = ({
   brand = "mossline",
   logoSrc,
   offices = ["Portland, Oregon", "Bend, Oregon"],
+  phone,
+  email,
   columns = [
     { title: "Company", links: [{ text: "About", href: "#about" }, { text: "Contact", href: "#contact" }] },
     { title: "Solutions", links: [{ text: "Carbon audits", href: "#services" }, { text: "Water quality", href: "#services" }] },
@@ -120,12 +125,36 @@ const FooterFieldWordmark = ({
               transition={{ duration: kit.base, ease: kit.ease, delay: 0.2 }}
               className="grid grid-cols-1 gap-x-[var(--gap)] gap-y-10 pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
             >
-              <div className="flex min-w-0 flex-col">
-                {offices.map((office, index) => (
-                  <p key={index} className="text-balance text-[length:var(--text-body-lg)] font-medium leading-[0.95] tracking-[-0.03em] [overflow-wrap:anywhere]">
-                    {office}
-                  </p>
-                ))}
+              <div className="flex min-w-0 flex-col gap-5">
+                <div className="flex flex-col gap-1">
+                  {offices.map((office, index) => (
+                    <p key={`${office}-${index}`} className="text-balance text-[length:var(--text-body-lg)] font-medium leading-[1.05] tracking-[-0.03em] [overflow-wrap:anywhere]">
+                      {office}
+                    </p>
+                  ))}
+                </div>
+                {(phone || email) && (
+                  <div className="flex flex-col items-start gap-2.5">
+                    {phone && (
+                      <a
+                        href={`tel:${phone.replace(/[^+\d]/g, "")}`}
+                        className="inline-flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase leading-[1.2] text-deep-foreground/90 transition-colors duration-[var(--dur-fast)] hover:text-accent"
+                      >
+                        <Phone aria-hidden="true" className="size-3.5 shrink-0 text-accent" strokeWidth={1.75} />
+                        <span className="tabular-nums">{phone}</span>
+                      </a>
+                    )}
+                    {email && (
+                      <a
+                        href={`mailto:${email}`}
+                        className="inline-flex max-w-full items-start gap-2 font-mono text-[length:var(--text-label)] leading-[1.3] text-deep-foreground/90 transition-colors duration-[var(--dur-fast)] hover:text-accent"
+                      >
+                        <Mail aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-accent" strokeWidth={1.75} />
+                        <span className="min-w-0 [overflow-wrap:anywhere]">{email}</span>
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
               <div className="grid min-w-0 grid-cols-2 gap-x-5 gap-y-8 xl:grid-cols-4">
                 {columns.map((column, index) => (

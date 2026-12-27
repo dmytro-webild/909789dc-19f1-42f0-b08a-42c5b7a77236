@@ -243,7 +243,12 @@ export default function HomePage() {
           title="Request Your Free Estimate"
           submitText="Send Inquiry"
           successText="Thank you. We will contact you within one business day."
-          readout="45.52 N, 122.68 W"
+          readout="Lewes, DE 19958"
+          contact={{
+            phone: "703-898-9989",
+            email: "cambriaconcreteandconstructionservices@outlook.com",
+            address: "16826 Forest Drive, Lewes, DE 19958"
+          }}
           sendingText="Sending..."
           errorText="Not sent, please try again"
           labels={{

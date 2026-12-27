@@ -41,8 +41,10 @@ export default function Layout() {
         <FooterFieldWordmark
           brand="Cambria Concrete & Construction"
           offices={[
-            "16826 Forest Drive, Lewes De 19958"
+            "16826 Forest Drive, Lewes, DE 19958"
           ]}
+          phone="703-898-9989"
+          email="cambriaconcreteandconstructionservices@outlook.com"
           columns={[
             {
               title: "Services",
