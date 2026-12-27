@@ -45,7 +45,7 @@ const ServicesFieldCards = ({
   const words = title.split(/\s+/).filter(Boolean);
 
   return (
-    <section aria-label={title || "Services"} className={cn("relative z-[1] overflow-x-clip bg-background py-[var(--section-space)] text-foreground", className)}>
+    <section aria-label={title || "Services"} className={cn("relative z-[1] overflow-x-clip bg-transparent py-[var(--section-space)] text-foreground", className)}>
       <div className="mx-auto w-[var(--container)]">
         <motion.div
           initial={reduce ? "show" : "hide"}

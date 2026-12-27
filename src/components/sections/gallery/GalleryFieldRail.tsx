@@ -148,7 +148,7 @@ const GalleryFieldRail = ({
   );
 
   return (
-    <section aria-label={title || "In the field"} data-scene className={cn("relative overflow-x-clip bg-background pb-[var(--section-space)] text-foreground", className)}>
+    <section aria-label={title || "In the field"} data-scene className={cn("relative z-[1] overflow-x-clip bg-transparent pb-[var(--section-space)] text-foreground", className)}>
       <HorizontalScrollSection
         compact
         progress={false}

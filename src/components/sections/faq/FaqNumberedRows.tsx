@@ -34,7 +34,7 @@ const FaqNumberedRows = ({
   const kit = useKitMotion();
 
   return (
-    <section aria-label={ariaLabel ?? title ?? "Questions"} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
+    <section aria-label={ariaLabel ?? title ?? "Questions"} className={cn("relative z-[1] bg-transparent py-[var(--section-space)] text-foreground", className)}>
       <div className="mx-auto w-[var(--container)]">
         <motion.div
           initial={reduce ? false : "hide"}

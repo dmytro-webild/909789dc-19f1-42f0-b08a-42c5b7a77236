@@ -73,7 +73,7 @@ const TestimonialCaseSlider = ({ tag = "Case studies", title = "How land manager
   if (!list.length) return null;
 
   return (
-    <section ref={sectionRef} aria-label={ariaLabel ?? title ?? tag ?? "Case studies"} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
+    <section ref={sectionRef} aria-label={ariaLabel ?? title ?? tag ?? "Case studies"} className={cn("relative z-[1] bg-transparent py-[var(--section-space)] text-foreground", className)}>
       <div className="mx-auto w-[var(--container)]">
         <div className="flex flex-col gap-[1.25rem]">
           {tag && (

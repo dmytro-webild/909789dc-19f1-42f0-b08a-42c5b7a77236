@@ -46,7 +46,7 @@ const ContactTickForm = ({
   ];
 
   return (
-    <section aria-label={ariaLabel ?? title ?? "Contact"} className={cn("relative z-[1] bg-background py-[var(--section-space)] text-foreground", className)}>
+    <section aria-label={ariaLabel ?? title ?? "Contact"} className={cn("relative z-[1] bg-transparent py-[var(--section-space)] text-foreground", className)}>
       <div ref={rowRef} className="mx-auto grid w-[var(--container)] grid-cols-1 gap-[clamp(1rem,2vw,1.5rem)] lg:grid-cols-[1.15fr_1fr]">
         <div className="relative p-[0.5rem]">
           <CornerTicks show={rowIn} />
