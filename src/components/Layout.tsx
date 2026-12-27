@@ -44,7 +44,7 @@ export default function Layout() {
             "16826 Forest Drive, Lewes, DE 19958"
           ]}
           phone="703-898-9989"
-          email="cambriaconcreteandconstructionservices@outlook.com"
+          email="cambriaconcreteandconstruction@outlook.com"
           columns={[
             {
               title: "Services",
