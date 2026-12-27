@@ -24,7 +24,7 @@ export default function HomePage() {
             text: "Start Your Project",
             href: "#contact"
           }}
-          readoutValue={25}
+          readoutValue={10}
           readoutUnit="Years"
           readoutCaption="1,200+ projects done, 98% satisfied client rate"
           scrollHint="Scroll to explore"
@@ -34,7 +34,7 @@ export default function HomePage() {
 
       <div id="cta" data-webild-section="CtaParticleRock" data-webild-section-id="CtaParticleRock-1" data-section="cta">
         <CtaParticleRock
-          title="Crafting Quality Since 1998"
+          title="Crafting Quality Since 2016"
           description="We deliver premier home additions, bathroom remodels, full renovations, and high-quality stamped concrete driveways."
           primaryButton={{
             text: "Request a Quote",
