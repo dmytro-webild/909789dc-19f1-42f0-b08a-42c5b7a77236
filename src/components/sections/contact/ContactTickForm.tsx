@@ -123,8 +123,8 @@ const ContactTickForm = ({
             className="relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-card)] border border-border bg-card text-deep-foreground"
           >
             <Media
-              src="photo://architectural concrete texture gray surface"
-              alt="Architectural gray concrete surface texture"
+              src="https://img.b2bpic.net/free-photo/monochrome-cracked-sand_1194-7738.jpg"
+              alt="Monochrome cracked sand"
               loading="lazy"
               decoding="async"
               className="pointer-events-none absolute inset-0 size-full object-cover object-center contrast-105"
