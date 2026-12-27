@@ -3,12 +3,15 @@ import NavbarHudBar from "@/components/navbars/NavbarHudBar";
 import FooterFieldWordmark from "@/components/sections/footer/FooterFieldWordmark";
 import SiteBackground from "@/components/backgrounds/SiteBackground";
 
+const BRAND_LOGO_SRC = "https://storage.googleapis.com/webild/users/user_3O4IdS43aSTIdTayC00Wi8TbqyF/uploaded-1798412439767-5t4j1h3f.png";
+
 export default function Layout() {
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-particles="architecture" data-button="default" data-card="filled" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarHudBar
           brand="Cambria Concrete & Construction"
+          logoSrc={BRAND_LOGO_SRC}
           navItems={[
             {
               name: "Services",
@@ -40,6 +43,7 @@ export default function Layout() {
       <footer className="relative z-[1]" data-webild-section="Footer" id="footer" data-section="footer">
         <FooterFieldWordmark
           brand="Cambria Concrete & Construction"
+          logoSrc={BRAND_LOGO_SRC}
           offices={[
             "16826 Forest Drive, Lewes, DE 19958"
           ]}
