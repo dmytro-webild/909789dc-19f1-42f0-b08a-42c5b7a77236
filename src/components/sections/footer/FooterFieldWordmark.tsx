@@ -106,11 +106,7 @@ const FooterFieldWordmark = ({
               animate={shown ? { clipPath: "inset(0% 0% 0% 0%)", y: "0%" } : undefined}
               transition={{ duration: kit.slow, ease: kit.ease }}
             >
-              {logoSrc ? (
-                <img src={logoSrc} alt={brand} loading="lazy" decoding="async" className="block h-auto w-full max-h-[clamp(4rem,14vw,12rem)] object-contain object-left" />
-              ) : (
-                <FitWordmark words={[brand]} heightRatio={0.26} className="text-accent [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] tracking-[-0.06em]" />
-              )}
+              <FitWordmark words={[brand]} heightRatio={0.26} className="text-accent [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] tracking-[-0.06em]" />
             </motion.div>
             <motion.div
               aria-hidden="true"
@@ -126,6 +122,11 @@ const FooterFieldWordmark = ({
               className="grid grid-cols-1 gap-x-[var(--gap)] gap-y-10 pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
             >
               <div className="flex min-w-0 flex-col gap-5">
+                {logoSrc && (
+                  <div className="size-[clamp(5.5rem,9vw,7.5rem)] shrink-0 overflow-hidden rounded-[var(--radius)] ring-1 ring-deep-foreground/20 shadow-[0_12px_32px_-12px_color-mix(in_srgb,black_70%,transparent)]">
+                    <img src={logoSrc} alt={`${brand} logo`} loading="lazy" decoding="async" className="size-full object-cover" />
+                  </div>
+                )}
                 <div className="flex flex-col gap-1">
                   {offices.map((office, index) => (
                     <p key={`${office}-${index}`} className="text-balance text-[length:var(--text-body-lg)] font-medium leading-[1.05] tracking-[-0.03em] [overflow-wrap:anywhere]">

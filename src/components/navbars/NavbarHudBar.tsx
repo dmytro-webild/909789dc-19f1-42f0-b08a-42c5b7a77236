@@ -76,17 +76,17 @@ const NavbarHudBar = ({
         className="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-transparent text-deep-foreground transition-[background-color,border-color] duration-500 data-[solid]:border-[color-mix(in_srgb,var(--deep-foreground)_14%,transparent)] data-[solid]:bg-[color-mix(in_srgb,var(--deep)_95%,transparent)] data-[solid]:backdrop-blur-[12px] [--foreground:var(--deep-foreground)] [--primary:var(--deep-foreground)] [--primary-foreground:var(--deep)]"
       >
         <div className="mx-auto flex h-[4rem] w-[var(--container)] items-center justify-between gap-[var(--gap)] lg:h-[4.5rem]">
-          <a href="#" className="flex min-w-0 shrink-0 items-center gap-[0.625rem]">
+          <a href="#" className="flex min-w-0 items-center gap-[0.625rem]">
             {logoSrc ? (
-              <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[1.5rem] w-auto max-w-[9rem] object-contain" />
+              <div className="size-[2.5rem] shrink-0 overflow-hidden rounded-[calc(var(--radius)*0.75)] ring-1 ring-deep-foreground/20 lg:size-[2.75rem]">
+                <img src={logoSrc} alt={`${brand} logo`} loading="eager" decoding="async" className="size-full object-cover" />
+              </div>
             ) : (
-              <>
-                <div aria-hidden="true" className="grid size-[1.375rem] place-items-center rounded-full border border-deep-foreground">
-                  <div className="size-[0.375rem] rounded-full bg-accent" />
-                </div>
-                <p className="truncate text-[length:1.125rem] font-medium leading-none tracking-[-0.04em] pb-[0.2em] -mb-[0.2em]">{brand}</p>
-              </>
+              <div aria-hidden="true" className="grid size-[1.375rem] shrink-0 place-items-center rounded-full border border-deep-foreground">
+                <div className="size-[0.375rem] rounded-full bg-accent" />
+              </div>
             )}
+            <p className="truncate text-[length:1.125rem] font-medium leading-none tracking-[-0.04em] pb-[0.2em] -mb-[0.2em]">{brand}</p>
           </a>
 
           {navItems.length > 0 && (
@@ -136,9 +136,16 @@ const NavbarHudBar = ({
             transition={{ duration: 0.7, ease }}
             className="fixed inset-0 z-[70] flex flex-col bg-deep px-[var(--gutter)] pb-[var(--gutter)] text-deep-foreground [--foreground:var(--deep-foreground)] [--primary:var(--deep-foreground)] [--primary-foreground:var(--deep)] min-[94.5rem]:hidden"
           >
-            <div className="flex h-[4rem] shrink-0 items-center justify-between">
-              <p className="truncate text-[length:1.125rem] font-medium leading-none tracking-[-0.04em] pb-[0.2em] -mb-[0.2em]">{brand}</p>
-              <button type="button" onClick={() => setOpen(false)} aria-label={closeText} className="flex size-[2.625rem] items-center justify-center rounded-[var(--radius)] border border-[color-mix(in_srgb,var(--deep-foreground)_22%,transparent)]">
+            <div className="flex h-[4rem] shrink-0 items-center justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-[0.625rem]">
+                {logoSrc && (
+                  <div className="size-[2.5rem] shrink-0 overflow-hidden rounded-[calc(var(--radius)*0.75)] ring-1 ring-deep-foreground/20">
+                    <img src={logoSrc} alt={`${brand} logo`} loading="eager" decoding="async" className="size-full object-cover" />
+                  </div>
+                )}
+                <p className="truncate text-[length:1.125rem] font-medium leading-none tracking-[-0.04em] pb-[0.2em] -mb-[0.2em]">{brand}</p>
+              </div>
+              <button type="button" onClick={() => setOpen(false)} aria-label={closeText} className="flex size-[2.625rem] shrink-0 items-center justify-center rounded-[var(--radius)] border border-[color-mix(in_srgb,var(--deep-foreground)_22%,transparent)]">
                 <div aria-hidden="true" className="relative size-[1rem]">
                   <div className="absolute left-0 top-1/2 h-px w-full rotate-45 bg-current" />
                   <div className="absolute left-0 top-1/2 h-px w-full -rotate-45 bg-current" />
