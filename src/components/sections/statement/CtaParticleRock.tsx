@@ -8,7 +8,7 @@ import { useKitMotion } from "@/components/kit/kitMotion";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-const CTA_IMAGE_SRC = "photo://modern residential home exterior concrete patio dusk architecture";
+const CTA_IMAGE_SRC = "https://img.b2bpic.net/free-photo/garden-with-wooden-bench-plants_250224-84.jpg";
 
 type Button = { text: string; href: string };
 
