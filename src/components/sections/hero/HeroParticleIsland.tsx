@@ -81,7 +81,7 @@ const HeroParticleIsland = ({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(58%_60%_at_74%_42%,color-mix(in_oklab,var(--accent)_14%,transparent)_0%,transparent_100%)]"
       />
-      <div className="relative mx-auto flex h-full w-[var(--container)] flex-col pt-[clamp(5.5rem,13svh,7.5rem)] pb-[clamp(1.5rem,4svh,2.5rem)] lg:pt-[clamp(6rem,14svh,8.5rem)]">
+      <div className="relative mx-auto flex h-full w-[var(--container)] flex-col pt-[clamp(6.5rem,14svh,8.5rem)] pb-[clamp(1.5rem,4svh,2.5rem)] lg:pt-[clamp(7.75rem,15svh,9.5rem)]">
         <div data-particle-text className="relative z-[1] flex flex-col items-start">
           <h1 aria-label={title} className="max-w-[10.5em] text-[length:var(--text-display)] leading-[0.98] text-balance">
             {words.map((word, i) => (
