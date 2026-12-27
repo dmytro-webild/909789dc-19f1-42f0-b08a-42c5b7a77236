@@ -4,7 +4,7 @@ import CornerTicks from "@/components/kit/CornerTicks";
 import { MotionMedia } from "@/components/kit/Media";
 import { useKitMotion } from "@/components/kit/kitMotion";
 
-const HERO_IMAGE_SRC = "photo://modern architectural concrete home exterior patio twilight";
+const HERO_IMAGE_SRC = "https://img.b2bpic.net/free-photo/building_1127-3192.jpg";
 
 type Button = { text: string; href: string };
 
