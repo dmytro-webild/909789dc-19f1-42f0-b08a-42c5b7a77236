@@ -4,7 +4,7 @@ import CornerTicks from "@/components/kit/CornerTicks";
 import { MotionMedia } from "@/components/kit/Media";
 import { useKitMotion } from "@/components/kit/kitMotion";
 
-const HERO_IMAGE_SRC = "photo://coastal industrial outdoor wood deck with dark steel railing at sunset";
+const HERO_IMAGE_SRC = "https://img.b2bpic.net/free-photo/sea-grass-with-blurred-pier-people-evening-lighting-baltic-sea-coast_169016-72274.jpg";
 
 type Button = { text: string; href: string };
 
